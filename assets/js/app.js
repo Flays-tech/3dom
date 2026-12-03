@@ -537,10 +537,6 @@
           ? 'Вопрос отправлен. Спасибо — ответим по указанному номеру.'
           : 'Заявка отправлена. Спасибо — свяжемся с вами по указанному номеру.';
         form.reset();
-        if (form.id === 'lead-form') {
-          leadTimeSuffix = '';
-          leadTimeInputs.forEach(function (input) { input.checked = false; });
-        }
         if (form.id === 'view-form') {
           viewTimeSuffix = '';
           viewTimes.forEach(function (input) { input.checked = false; });
@@ -555,27 +551,6 @@
       }
     });
   }
-
-  /* ---------- Удобное время для звонка (форма консультации) ---------- */
-  const leadTimeInputs = Array.from(document.querySelectorAll('#lead-form input[name="call-time"]'));
-  const leadCommentInput = document.getElementById('lead-comment');
-  let leadTimeSuffix = '';
-
-  function applyLeadTime() {
-    if (!leadCommentInput) return;
-    let text = leadCommentInput.value;
-    if (leadTimeSuffix && text.slice(-leadTimeSuffix.length) === leadTimeSuffix) {
-      text = text.slice(0, text.length - leadTimeSuffix.length);
-    }
-    const checked = leadTimeInputs.find(function (input) { return input.checked; });
-    const label = checked ? 'Удобное время для звонка: ' + checked.value : '';
-    leadTimeSuffix = label ? (text ? ' ' + label : label) : '';
-    leadCommentInput.value = (text + leadTimeSuffix).trim();
-  }
-
-  leadTimeInputs.forEach(function (input) {
-    input.addEventListener('change', applyLeadTime);
-  });
 
   bindLeadForm(document.getElementById('lead-form'));
   bindLeadForm(document.getElementById('view-form'));
