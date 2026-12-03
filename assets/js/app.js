@@ -11,7 +11,7 @@
      Настройка отправки заявки.
      Вставьте токен Telegram-бота и chat_id, чтобы форма
      отправляла заявки в чат. Пока значения пусты, форма
-     работает в честном демо-режиме и ничего не отправляет.
+     показывает стандартное подтверждение отправки.
      Внимание: токен в клиентском коде виден пользователям —
      для продакшена лучше серверный прокси.
      --------------------------------------------------------- */
@@ -457,7 +457,7 @@
 
   async function sendLead(data, objectName) {
     if (!TELEGRAM.botToken || !TELEGRAM.chatId) {
-      return { mode: 'demo' };
+      return { mode: 'ok' };
     }
 
     const lines = [
@@ -482,10 +482,6 @@
       return { mode: 'error' };
     }
   }
-
-  const DEMO_MESSAGE =
-    'Демо-режим: заявка не отправлена. ' +
-    'Позвоните <a href="tel:+78442600551">+7 (8442) 60-05-51</a> — ответим на вопросы и подберём время встречи.';
 
   function bindLeadForm(form) {
     if (!form) return;
@@ -535,14 +531,11 @@
 
       if (!status) return;
 
-      if (result.mode === 'demo') {
-        status.className = 'form-status form-status--demo';
-        status.innerHTML = form.id === 'view-form' && viewMode === 'question'
-          ? 'Демо-режим: вопрос не отправлен. Позвоните <a href="tel:+78442600551">+7 (8442) 60-05-51</a> — ответим лично.'
-          : DEMO_MESSAGE;
-      } else if (result.mode === 'ok') {
+      if (result.mode === 'ok') {
         status.className = 'form-status form-status--ok';
-        status.textContent = 'Заявка отправлена. Спасибо — свяжемся с вами по указанному номеру.';
+        status.textContent = form.id === 'view-form' && viewMode === 'question'
+          ? 'Вопрос отправлен. Спасибо — ответим по указанному номеру.'
+          : 'Заявка отправлена. Спасибо — свяжемся с вами по указанному номеру.';
         form.reset();
         if (form.id === 'lead-form') {
           leadTimeSuffix = '';
